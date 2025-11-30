@@ -16,6 +16,8 @@ services:
     restart: unless-stopped
     volumes:
       - docmost:/app/data/storage
+    networks:
+      - internal
 
   db:
     image: postgres:16-alpine
@@ -26,14 +28,22 @@ services:
     restart: unless-stopped
     volumes:
       - db_data:/var/lib/postgresql/data
+    networks:
+      - internal
 
   redis:
-    image: redis:7.2-alpine
+    image: redis:7
+    command: ["redis-server", "--appendonly", "yes"]
     restart: unless-stopped
     volumes:
       - redis_data:/data
+    networks:
+      - internal
 
 volumes:
   docmost:
   db_data:
   redis_data:
+
+networks:
+  internal:
